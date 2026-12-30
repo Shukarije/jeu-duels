@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>La Dame des brumes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Un duel au sabre à jouer du pouce.">
+  <meta name="theme-color" content="#17335c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Duels">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icones/icone-180.png">
+  <link rel="icon" type="image/png" href="icones/icone-192.png">
+  <link rel="preload" href="polices/shippori-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div id="jeu" data-ecran="menu">
+    <canvas id="scene" aria-label="Duel contre la Dame des brumes"></canvas>
+
+    <div id="hud">
+      <header>
+        <button id="b-pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+        <div id="adversaire">
+          <p>La Dame des brumes</p>
+          <div id="pv"><i></i></div>
+          <div id="rupture" aria-label="Déséquilibre"><b></b><b></b><b></b></div>
+        </div>
+        <p id="consigne"><span id="consigne-texte"></span><span id="consigne-compte"></span></p>
+      </header>
+      <footer>
+        <div id="vie" aria-label="Vie"></div>
+        <div id="touches">
+          <button id="b-gauche" aria-label="Esquiver à gauche"><svg viewBox="0 0 48 48"><path d="M29 10 15 24l14 14"/></svg><span>Esquive</span></button>
+          <button id="b-garde" aria-label="Maintenir la garde"><div id="garde"><b></b><b></b><b></b><b></b></div><span>Garde</span></button>
+          <button id="b-droite" aria-label="Esquiver à droite"><svg viewBox="0 0 48 48"><path d="m19 10 14 14-14 14"/></svg><span>Esquive</span></button>
+        </div>
+      </footer>
+    </div>
+
+    <section id="menu" class="ecran">
+      <div class="titre"><span class="cartouche" lang="ja">霧御前</span><h1>La Dame<br>des brumes</h1></div>
+      <nav>
+        <button id="b-duel" class="principal">Combattre</button>
+        <button id="b-lecon">Apprendre les gestes</button>
+        <div class="reglages">
+          <button id="r-son"></button><button id="r-tempo"></button><button id="r-traces"></button>
+        </div>
+        <p id="installer" hidden>Pour l’installer dans Safari&nbsp;: touche <strong>•••</strong> puis <strong>Partager</strong>, et choisis <strong>Sur l’écran d’accueil</strong>.</p>
+        <p id="version"></p>
+      </nav>
+    </section>
+
+    <section id="pause" class="ecran voile">
+      <h2>Pause</h2>
+      <button id="b-reprendre" class="principal">Reprendre</button>
+      <button id="b-abandon">Quitter le duel</button>
+    </section>
+
+    <section id="fin" class="ecran voile">
+      <span class="cartouche" id="fin-signe" lang="ja"></span>
+      <h2 id="fin-titre"></h2>
+      <p id="fin-texte"></p>
+      <dl id="fin-stats"></dl>
+      <button id="b-encore" class="principal">Recommencer</button>
+      <button id="b-menu">Menu</button>
+    </section>
+
+    <p id="tourner">Tourne ton iPhone à la verticale.</p>
+  </div>
+</body>
+</html>

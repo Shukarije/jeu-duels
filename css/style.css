@@ -1,0 +1,68 @@
+@font-face { font-family: "Shippori Mincho"; font-weight: 500; src: url(../polices/shippori-500.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Shippori Mincho"; font-weight: 800; src: url(../polices/shippori-800.woff2) format("woff2"); font-display: swap; }
+:root {
+  --indigo: #17335c; --nuit: #0d2040; --vermillon: #c4321f; --mer: #3d7f97; --brume: #dfe9e4;
+  --haut: env(safe-area-inset-top, 0px); --bas: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+/* Même couleur que le bas de la scène : iOS 26 peut laisser une bande vide en bas de l'écran. */
+html, body { height: 100%; overflow: hidden; background: var(--nuit); overscroll-behavior: none; touch-action: none; }
+body { position: fixed; inset: 0; color: #fff; font: 500 17px/1.45 "Shippori Mincho", "Hiragino Mincho ProN", serif; }
+#jeu { position: absolute; inset: 0; margin: auto; max-width: 62vh; overflow: hidden; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+button { font: inherit; color: inherit; background: none; border: 0; touch-action: none; cursor: pointer; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+svg { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+#hud { position: absolute; inset: 0; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; transition: opacity .3s; }
+[data-ecran="menu"] #hud { opacity: 0; visibility: hidden; }
+#hud header { padding: calc(var(--haut) + 8px) 60px 0; text-align: center; position: relative; }
+#b-pause { position: absolute; left: 10px; top: calc(var(--haut) + 2px); width: 48px; height: 48px; padding: 11px; pointer-events: auto; }
+#adversaire p { font-weight: 800; font-size: 18px; line-height: 1.3; }
+#pv { height: 9px; margin: 5px 0 9px; background: rgb(13 32 64 / .75); clip-path: polygon(0 45%, 6% 8%, 60% 0, 100% 40%, 96% 80%, 40% 100%, 3% 85%); }
+#pv i { display: block; height: 100%; background: #fff; transform-origin: left; transition: transform .16s ease-out; }
+.furie #pv i { background: var(--vermillon); }
+#rupture { display: flex; justify-content: center; gap: 13px; }
+#rupture b { width: 10px; height: 10px; transform: rotate(45deg); border: 1.5px solid #fff; background: rgb(13 32 64 / .6); }
+#rupture b.plein { background: #fff; }
+#consigne { display: none; font-size: 17px; line-height: 1.4; text-wrap: balance; }
+#consigne-compte { display: block; margin-top: 3px; font-weight: 800; }
+.lecon #adversaire { display: none; }
+.lecon #consigne { display: block; }
+
+#hud footer { padding: 0 12px max(calc(var(--bas) - 4px), 12px); }
+#vie { display: flex; justify-content: center; gap: 8px; height: 22px; margin-bottom: 8px; }
+.lecon #vie { visibility: hidden; }
+#vie b { width: 17px; height: 17px; background: var(--vermillon); border: 1.5px solid #fff; border-radius: 0 60% 60%; transform: rotate(45deg) scale(.9); transition: background .2s, opacity .2s; }
+#vie b.vide { background: transparent; opacity: .4; }
+#touches { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 10px; }
+#touches button { pointer-events: auto; height: 84px; border: 1.5px solid rgb(223 233 228 / .6); border-radius: 14px; background: rgb(13 32 64 / .72); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 15px; line-height: 1; }
+#touches button.appui { background: var(--mer); border-color: #fff; }
+#touches svg { width: 34px; height: 34px; }
+#garde { display: flex; gap: 6px; height: 34px; align-items: center; }
+#garde b { width: 9px; height: 28px; border: 1.5px solid #fff; border-radius: 2px; background: linear-gradient(#fff, #fff) bottom / 100% var(--n, 100%) no-repeat; }
+.brisee #b-garde { border-color: var(--vermillon); opacity: .6; }
+
+.ecran { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; text-align: center; padding: calc(var(--haut) + 24px) 28px calc(var(--bas) + 24px); }
+[data-ecran="menu"] #menu, [data-ecran="pause"] #pause, [data-ecran="fin"] #fin { display: flex; }
+#menu { justify-content: space-between; }
+.titre { display: flex; gap: 14px; align-items: flex-start; }
+.titre h1 { font-weight: 800; font-size: 40px; line-height: 1.12; text-align: left; }
+.cartouche { background: var(--vermillon); writing-mode: vertical-rl; padding: 9px 5px; font-weight: 800; font-size: 20px; line-height: 1.2; border-radius: 3px; }
+nav { width: 100%; max-width: 330px; }
+.ecran button { display: block; width: 100%; max-width: 330px; min-height: 52px; margin-top: 10px; border: 1.5px solid rgb(223 233 228 / .7); border-radius: 12px; background: rgb(13 32 64 / .82); font-size: 18px; }
+.ecran button.principal { background: var(--vermillon); border-color: var(--vermillon); font-weight: 800; font-size: 21px; min-height: 60px; }
+.ecran button:active { filter: brightness(1.25); }
+.reglages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.reglages button { font-size: 14px; line-height: 1.25; padding: 6px 2px; }
+.reglages b { display: block; font-weight: 800; font-size: 16px; }
+#installer { margin-top: 14px; font-size: 15px; }
+#version { margin-top: 10px; font-size: 13px; color: var(--brume); }
+.voile { justify-content: center; background: rgb(13 32 64 / .78); }
+.voile h2 { font-weight: 800; font-size: 34px; line-height: 1.2; margin: 14px 0 8px; text-wrap: balance; }
+.voile p { max-width: 310px; text-wrap: balance; }
+#fin-stats { display: grid; grid-template-columns: auto auto; gap: 3px 22px; margin: 20px 0 14px; text-align: left; }
+#fin-stats dd { font-weight: 800; text-align: right; }
+#fin .principal, #pause .principal { margin-top: 14px; }
+#tourner { position: fixed; inset: 0; display: none; place-content: center; background: var(--nuit); font-size: 22px; text-align: center; z-index: 9; }
+@media (orientation: landscape) and (pointer: coarse) { #tourner { display: grid; } }
